@@ -12,25 +12,25 @@ A través de su procesador Xtensa LX6 Dual-Core a 240 MHz con FPU por hardware, 
 
 ```mermaid
 flowchart LR  
-    subgraph PERCEPCION["🌊 1. Percepción de Bajo Costo (< $4.00 c/u)"]  
-        US["💧 HC-SR04 Tropicalizado<br/>($2.20 USD)"]  
-        FL["🌊 Mini Sensor Hall 1/2 pulg<br/>($3.50 USD)"]  
-        BME["🌡️ BME280 Clima I2C<br/>($2.80 USD)"]  
-        LUX["☀️ BH1750 Radiación I2C<br/>($1.80 USD)"]  
+    subgraph PERCEPCION  
+        US["HC-SR04 Tropicalizado<br/>2.20 USD"]  
+        FL["Mini Sensor Hall 1/2 pulg<br/>3.50 USD"]  
+        BME["BME280 Clima I2C<br/>2.80 USD"]  
+        LUX["BH1750 Radiacion I2C<br/>1.80 USD"]  
     end
 
-    subgraph MCU_CORE["🧠 2. CEREBRO DEL SISTEMA (Componente Más Caro: $4.50 USD)"]  
-        ESP["⚡ ESP32 DevKit v1 (240 MHz Dual-Core)<br/>• FPU Hardware: Hargreaves-Samani ETo<br/>• Corrección Acústica v(T)<br/>• Matriz de Fusión Multisensorial<br/>• Conteo ISR de Flujo en Core 0"]  
+    subgraph MCU_CORE  
+        ESP["ESP32 DevKit v1 (240 MHz Dual-Core)<br/>FPU Hardware: Hargreaves-Samani ETo<br/>Correccion Acustica v(T)<br/>Matriz de Fusion Multisensorial<br/>Conteo ISR de Flujo en Core 0"]  
     end
 
-    subgraph HMI_LOCAL["🚨 3. HMI y Notificación (< $3.00 c/u)"]  
-        LCD["🖥️ Display LCD 1602 / OLED I2C<br/>($2.50 USD)"]  
-        ALARM["🔊 Buzzer 85dB + LED RGB<br/>($1.20 USD)"]  
+    subgraph HMI_LOCAL  
+        LCD["Display LCD 1602 / OLED I2C<br/>2.50 USD"]  
+        ALARM["Buzzer 85dB + LED RGB<br/>1.20 USD"]  
     end
 
-    subgraph PWR_GRID["🔌 4. Alimentación y Envolvente (< $2.50 c/u)"]  
-        PWR["🔌 Adaptador 5V 2A USB / Enchufe DC<br/>($2.00 USD)"]  
-        BOX["📦 Caja de Paso Eléctrica IP65<br/>($2.00 USD)"]  
+    subgraph PWR_GRID  
+        PWR["Adaptador 5V 2A USB / Enchufe DC<br/>2.00 USD"]  
+        BOX["Caja de Paso Electrica IP65<br/>2.00 USD"]  
     end
 
     PERCEPCION --> MCU_CORE  
@@ -80,17 +80,15 @@ Las estaciones meteorológicas comerciales (\>\\$2,500\\text{ USD}) presentan ba
 
 ```mermaid
 flowchart TD  
-    DOC_MAP([📘 Mapa de Estructura Documental]) --> S1[1. Resumen, Motivación y Justificación]  
-    DOC_MAP --> S2[2. Solución Propuesta y Desarrollo Teórico Modular]  
-    DOC_MAP --> S3[3. Configuración Experimental, Resultados y Análisis]
+    DOC_MAP([📘 Mapa de Estructura Documental]) --> S1[1. Resumen, Motivacion y Justificacion]  
+    DOC_MAP --> S2[2. Solucion Propuesta y Desarrollo Teorico Modular]  
+    DOC_MAP --> S3[3. Configuracion Experimental, Resultados y Analisis]
 
-    S1 --> S1_1[• Fenómeno El Niño 2026 en Sabana Centro<br/>• Premisa de Bajo Costo y Metas ODS 9]  
+    S1 --> S1_1[• Fenomeno El Nino 2026 en Sabana Centro<br/>• Premisa de Bajo Costo y Metas ODS 9]  
       
-    S2 --> S2_1[• Matriz de Restricciones y Poda de Componentes<br/>• Arquitectura Global de 4 Capas<br/>• Modelado Matemático: Acústica, Caudal, Hargreaves<br/>• Diagramas UML Completos: Casos de Uso, Clases, Secuencia, FSM<br/>• Esquemáticos y Acondicionamiento Eléctrico Pasivo<br/>• BOM Reestructurado (ESP32 como ítem más costoso)<br/>• Business Model Canvas Comunitario]  
+    S2 --> S2_1[• Matriz de Restricciones y Poda de Componentes<br/>• Arquitectura Global de 4 Capas<br/>• Modelado Matematico: Acustica, Caudal, Hargreaves<br/>• Diagramas UML: Casos de Uso, Clases, Secuencia, FSM<br/>• Esquematicos y Acondicionamiento Electrico Pasivo<br/>• BOM Reestructurado ESP32 item mas costoso<br/>• Business Model Canvas Comunitario]  
       
-    S3 --> S3_1[• Configuración en Simulador Wokwi (diagram.json)<br/>• Protocolo Experimental de Validación en 3 Fases<br/>• Análisis Cuantitativo de Errores y Calibración<br/>• Discusión Crítica, Limitaciones y Roadmap]
-
-    classDef main fill:#E8EAF6,stroke:#3F51B5,stroke-width:2px,color:#1A237E;  
+    S3 --> S3_1[• Configuracion en Simulador Wokwi diagram.json<br/>• Protocolo Experimental de Validacion en 3 Fases<br/>• Analisis Cuantitativo de Errores y Calibracion<br/>• Discusion Critica, Limitaciones y Roadmap]
     classDef sub fill:#EDE7F6,stroke:#512DA8,stroke-width:2px,color:#311B92;  
     classDef leaf fill:#E0F2F1,stroke:#00897B,stroke-width:1px,color:#004D40;
 
