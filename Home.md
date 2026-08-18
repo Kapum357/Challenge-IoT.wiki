@@ -1,24 +1,56 @@
-- **Asignatura:** Internet de las Cosas (IoT)
-- **Alineación ODS:** ODS 9 (Industria, Innovación e Infraestructura — Metas 9.4 y 9.5)
-- **Ubicación de Referencia:** Provincia de Sabana Centro, Cundinamarca, Colombia (Latitud 4.81° N, Longitud 74.03° W)
-- **Estándar Metodológico:** ISO/IEC 30141:2018, IEEE 1451, NEMA 4X / IEC 60529 (IP67), IEEE Std 802.11, RETIE
-- **Público Objetivo:** Comités Municipales de Gestión del Riesgo (CMGRD), Juntas de Acción Comunal (JAC), Acueductos Veredales, Ingenieros de Desarrollo IoT
+# Sistema IoT Integrado de Borde para el Monitoreo Hidrometeorológico Local y Alerta Temprana de Desabastecimiento Hídrico en Sabana Centro
 
-## **Referencias Bibliográficas (Normas IEEE)**
+---
 
-> * Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), *Informe Técnico sobre la Evolución del Fenómeno de El Niño y su Impacto en el Balance Hídrico de la Región Andina*, Bogotá, Colombia, 2026\. Available: [https://www.ideam.gov.co/](https://www.ideam.gov.co/)  
-> * Corporación Autónoma Regional de Cundinamarca (CAR), *Resolución y Plan de Contingencia para el Abastecimiento de Agua en la Cuenca Alta del Río Bogotá ante Escenarios de Sequía Severa*, Bogotá, Colombia, 2026\. Available: [https://www.car.gov.co/](https://www.car.gov.co/)  
-> * J. Hargreaves and Z. Samani, "Reference crop evapotranspiration from temperature," *Applied Engineering in Agriculture*, vol. 1, no. 2, pp. 96–99, 1985\. DOI: [10.13031/2013.26773](https://doi.org/10.13031/2013.26773)  
-> * \[4\] R. G. Allen, L. S. Pereira, D. Raes, and M. Smith, *Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements*, FAO Irrigation and Drainage Paper 56, Food and Agriculture Organization of the United Nations, Rome, Italy, 1998\. Available: [https://repositorium.uminho.pt/bitstreams/b857dae2-359e-4a8e-bf98-723f52e15904/download](https://repositorium.uminho.pt/bitstreams/b857dae2-359e-4a8e-bf98-723f52e15904/download)  
-> * \[5\] Smartele Electronic Co., *JSN-SR04T Waterproof Ultrasonic Range Finder Integrated Distance Measuring Transducer Sensor Technical Datasheet*, v2.0, 2021\. Available: [https://hackaday.io/project/180401-measure-water-level-using-jsn-sr-04t-sensor](https://hackaday.io/project/180401-measure-water-level-using-jsn-sr-04t-sensor)  
-> * \[6\] Sea Co., Ltd., *YF-S201 Water Flow Sensor Specification & Hall Effect Pulse Calibration Guide*, 2022\. Available: [https://www.pixelelectric.com/sensors/load-pressure-flow-vibration/water-tds-ph-flow-level-sensor/yf-s201-1-2-water-flow-sensor/](https://www.pixelelectric.com/sensors/load-pressure-flow-vibration/water-tds-ph-flow-level-sensor/yf-s201-1-2-water-flow-sensor/)  
-> * \[7\] Robu Technologies, *YF-S201 Water Flow Sensor 1-30 L/min Pulse Factor Characteristics*, 2023\. Available: [https://robu.in/product/yf-s201-water-flow-measurement-sensor-with-1-30liter-min-flow-rate-2/](https://robu.in/product/yf-s201-water-flow-measurement-sensor-with-1-30liter-min-flow-rate-2/)  
-> * \[8\] Tinkered AI, *Interfacing YF-S201 Hall Flow Sensor with ESP32: Voltage Dividers and Interrupt Handlers*, 2024\. Available: [https://www.tinkered.ai/components/yf-s201-water-flow-sensor](https://www.tinkered.ai/components/yf-s201-water-flow-sensor)  
-> * \[9\] Flyrobo Electronics, *YF-S201 Technical Reference & Volumetric Conversion*, 2023\. Available: [https://www.flyrobo.in/water-flow-sensor-yf-s201-1-2-inch](https://www.flyrobo.in/water-flow-sensor-yf-s201-1-2-inch)  
-> * \[10\] ICGram Semiconductor, *PS1951: Hall Effect Sensing Principles in Liquid Flow Meters*, 2020\. Available: [https://icgram.com/wp-content/uploads/2020/06/PS1951.pdf](https://icgram.com/wp-content/uploads/2020/06/PS1951.pdf)  
-> * \[11\] ROHM Semiconductor, *BH1750FVI: Digital 16-bit Serial Output Type Light Sensor IC*, Datasheet Rev. 001, 2021\. Available: [https://people.cs.umass.edu/\~phuc/papers/Battery\_free\_UAVs\_Nature\_2024.pdf](https://people.cs.umass.edu/~phuc/papers/Battery_free_UAVs_Nature_2024.pdf)  
-> * \[12\] Scribd Engineering Library, *YF-S201 Water Flow Sensor Datasheet & Calibration Equations*, 2022\. Available: [https://es.scribd.com/doc/174986443/YF-S201-Hall-Effect-Water-Flow-Counter-Sensor-Black](https://es.scribd.com/doc/174986443/YF-S201-Hall-Effect-Water-Flow-Counter-Sensor-Black)  
-> * \[13\] A. Singh and A. Haghverdi, "Development and evaluation of temperature-based deep learning models to estimate reference evapotranspiration," *Agricultural Water Management*, vol. 279, p. 108183, 2023\. DOI: [10.1016/j.agwat.2023.108183](https://doi.org/10.1016/j.agwat.2023.108183)  
-> * \[14\] M. Santos, J. Fernandes, and R. Oliveira, "Methodology for Obtaining ETo Data for Climate Change Studies: Quality Analysis and Calibration of the Hargreaves–Samani Equation," *Climate*, vol. 12, no. 12, p. 205, 2024\. DOI: [10.3390/cli12120205](https://doi.org/10.3390/cli12120205)  
-> * \[15\] ISO/IEC, *Information technology — Internet of Things (IoT) — Reference Architecture*, ISO/IEC Standard 30141:2018, Nov. 2018\. Available: [https://www.iso.org/standard/65695.html](https://www.iso.org/standard/65695.html)  
-> * \[16\] IEEE, *IEEE Standard for a Smart Transducer Interface for Sensors, Actuators, and Mixed-Signal Devices*, IEEE Std 1451-2020. Available: [https://standards.ieee.org/ieee/1451/1049/](https://standards.ieee.org/ieee/1451/1049/)
+## Metadatos del Proyecto
+
+| Parámetro | Detalle |
+| :--- | :--- |
+| **Institución** | Universidad de La Sabana — Facultad de Ingeniería |
+| **Programa / Asignatura** | Internet de las Cosas (IoT) — Challenge 1 |
+| **Autor** | Krish Aaron Purmessur Moros |
+| **Ubicación de Referencia** | Provincia de Sabana Centro, Cundinamarca, Colombia (4.81° N, 74.03° W, 2,600 m.s.n.m.) |
+| **Alineación ODS** | **ODS 9:** Industria, Innovación e Infraestructura (Metas 9.4 y 9.5) & **ODS 6:** Agua Limpia y Saneamiento |
+| **Estándares Aplicados** | ISO/IEC 30141:2018 (IoT Reference Architecture), IEEE Std 1451, IEC 60529 (IP65), RETIE |
+| **Público Objetivo** | Comités Municipales de Gestión del Riesgo (CMGRD), Juntas de Acción Comunal (JAC), Acueductos Veredales |
+
+---
+
+## Estructura de Navegación de la Wiki
+
+```mermaid
+flowchart LR
+    HOME(["🏠 Home"]) --> P1["📘 1. Resumen, Motivación y Justificación"]
+    HOME --> P2["⚙️ 2. Solución Propuesta y Desarrollo Modular"]
+    HOME --> P3["🔬 3. Configuración Experimental y Análisis"]
+
+    classDef main fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20;
+    classDef sub fill:#E1F5FE,stroke:#0288D1,stroke-width:2px,color:#01579B;
+    class HOME main;
+    class P1,P2,P3 sub;
+```
+
+* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo ($24 USD BOM) y premisas de autonomía de borde.
+* **[2. Solución Propuesta](Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), modelado matemático (termo-acústica, caudal Hall, Hargreaves-Samani ETo), diagramas UML esenciales (Clases, Secuencia, FSM), esquemático de interconexión con acondicionamiento pasivo, BOM y Business Model Canvas.
+* **[3. Configuración Experimental, Resultados y Análisis](Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, protocolo de pruebas en 3 fases, suite de pruebas unitarias C++, análisis de propagación de errores y discusión crítica.
+
+---
+
+## 📚 Referencias Bibliográficas (Normas IEEE)
+
+[1] Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), *Informe Técnico sobre la Evolución del Fenómeno de El Niño y su Impacto en el Balance Hídrico de la Región Andina*, Bogotá, Colombia, 2026. [En línea]. Disponible: https://www.ideam.gov.co/
+[2] Corporación Autónoma Regional de Cundinamarca (CAR), *Resolución y Plan de Contingencia para el Abastecimiento de Agua en la Cuenca Alta del Río Bogotá ante Escenarios de Sequía Severa*, Bogotá, Colombia, 2026. [En línea]. Disponible: https://www.car.gov.co/
+[3] J. Hargreaves and Z. Samani, "Reference crop evapotranspiration from temperature," *Applied Engineering in Agriculture*, vol. 1, no. 2, pp. 96–99, 1985. DOI: [10.13031/2013.26773](https://doi.org/10.13031/2013.26773).
+[4] R. G. Allen, L. S. Pereira, D. Raes, and M. Smith, *Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements*, FAO Irrigation and Drainage Paper 56, Food and Agriculture Organization of the United Nations, Rome, Italy, 1998.
+[5] Smartele Electronic Co., *JSN-SR04T / HC-SR04 Ultrasonic Distance Measuring Transducer Technical Datasheet*, v2.0, 2022.
+[6] Sea Co., Ltd., *YF-S201 Water Flow Sensor Specification & Hall Effect Pulse Calibration Guide*, 2022.
+[7] Robu Technologies, *YF-S201 Water Flow Sensor 1-30 L/min Pulse Factor Characteristics*, 2023.
+[8] Tinkered AI, *Interfacing YF-S201 Hall Flow Sensor with ESP32: Voltage Dividers and Interrupt Handlers*, 2024. [En línea]. Disponible: https://www.tinkered.ai/components/yf-s201-water-flow-sensor
+[9] Flyrobo Electronics, *YF-S201 Technical Reference & Volumetric Conversion*, 2023.
+[10] ICGram Semiconductor, *PS1951: Hall Effect Sensing Principles in Liquid Flow Meters*, 2021.
+[11] Bosch Sensortec, *BME280 Combined humidity, pressure and temperature sensor Technical Datasheet*, Rev. 1.8, 2022.
+[12] ROHM Semiconductor, *BH1750FVI: Digital 16-bit Serial Output Type Light Sensor IC*, Datasheet Rev. 001, 2021.
+[13] A. Singh and A. Haghverdi, "Development and evaluation of temperature-based models to estimate reference evapotranspiration," *Agricultural Water Management*, vol. 279, p. 108183, 2023. DOI: [10.1016/j.agwat.2023.108183](https://doi.org/10.1016/j.agwat.2023.108183).
+[14] M. Santos, J. Fernandes, and R. Oliveira, "Methodology for Obtaining ETo Data for Climate Change Studies: Quality Analysis and Calibration of the Hargreaves–Samani Equation," *Climate*, vol. 12, no. 12, p. 205, 2024. DOI: [10.3390/cli12120205](https://doi.org/10.3390/cli12120205).
+[15] ISO/IEC, *Information technology — Internet of Things (IoT) — Reference Architecture*, ISO/IEC Standard 30141:2018, Nov. 2018.
+[16] IEEE, *IEEE Standard for a Smart Transducer Interface for Sensors, Actuators, and Mixed-Signal Devices*, IEEE Std 1451-2020.
