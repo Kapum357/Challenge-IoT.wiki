@@ -30,7 +30,7 @@ flowchart LR
     class P1,P2,P3 sub;
 ```
 
-* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo ($24 USD BOM) y premisas de autonomía de borde.
+* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo ($22.70 USD BOM) y premisas de autonomía de borde.
 * **[2. Solución Propuesta](Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), modelado matemático (termo-acústica, caudal Hall, Hargreaves-Samani ETo), diagramas UML esenciales (Clases, Secuencia, FSM), esquemático de interconexión con acondicionamiento pasivo, BOM y Business Model Canvas.
 * **[3. Configuración Experimental, Resultados y Análisis](Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, protocolo de pruebas en 3 fases, suite de pruebas unitarias C++, análisis de propagación de errores y discusión crítica.
 
@@ -48,7 +48,7 @@ flowchart LR
 [8] Tinkered AI, *Interfacing YF-S201 Hall Flow Sensor with ESP32: Voltage Dividers and Interrupt Handlers*, 2024. [En línea]. Disponible: https://www.tinkered.ai/components/yf-s201-water-flow-sensor
 [9] Flyrobo Electronics, *YF-S201 Technical Reference & Volumetric Conversion*, 2023.
 [10] ICGram Semiconductor, *PS1951: Hall Effect Sensing Principles in Liquid Flow Meters*, 2021.
-[11] Bosch Sensortec, *BME280 Combined humidity, pressure and temperature sensor Technical Datasheet*, Rev. 1.8, 2022.
+[11] Bosch Sensortec, *BMP280 Digital Pressure Sensor Technical Datasheet*, Rev. 1.8, 2022.
 [12] ROHM Semiconductor, *BH1750FVI: Digital 16-bit Serial Output Type Light Sensor IC*, Datasheet Rev. 001, 2021.
 [13] A. Singh and A. Haghverdi, "Development and evaluation of temperature-based models to estimate reference evapotranspiration," *Agricultural Water Management*, vol. 279, p. 108183, 2023. DOI: [10.1016/j.agwat.2023.108183](https://doi.org/10.1016/j.agwat.2023.108183).
 [14] M. Santos, J. Fernandes, and R. Oliveira, "Methodology for Obtaining ETo Data for Climate Change Studies: Quality Analysis and Calibration of the Hargreaves–Samani Equation," *Climate*, vol. 12, no. 12, p. 205, 2024. DOI: [10.3390/cli12120205](https://doi.org/10.3390/cli12120205).
