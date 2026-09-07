@@ -30,9 +30,9 @@ flowchart LR
     class P1,P2,P3 sub;
 ```
 
-* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo ($22.70 USD BOM) y premisas de autonomía de borde.
-* **[2. Solución Propuesta](Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), modelado matemático (termo-acústica, caudal Hall, Hargreaves-Samani ETo), diagramas UML esenciales (Clases, Secuencia, FSM), esquemático de interconexión con acondicionamiento pasivo, BOM y Business Model Canvas.
-* **[3. Configuración Experimental, Resultados y Análisis](Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, protocolo de pruebas en 3 fases, suite de pruebas unitarias C++, análisis de propagación de errores y discusión crítica.
+* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1. Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo ($22.70 USD BOM) y premisas de autonomía de borde.
+* **[2. Solución Propuesta](2. Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), modelado matemático (termo-acústica, caudal Hall, Hargreaves-Samani ETo), diagramas UML esenciales (Clases, Secuencia, FSM), esquemático de interconexión con acondicionamiento pasivo, BOM y Business Model Canvas.
+* **[3. Configuración Experimental, Resultados y Análisis](3. Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, protocolo de pruebas en 3 fases, suite de pruebas unitarias C++, análisis de propagación de errores y discusión crítica.
 
 ---
 
