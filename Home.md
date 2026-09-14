@@ -23,16 +23,18 @@ flowchart LR
     HOME(["🏠 Home"]) --> P1["📘 1. Resumen, Motivación y Justificación"]
     HOME --> P2["⚙️ 2. Solución Propuesta y Desarrollo Modular"]
     HOME --> P3["🔬 3. Configuración Experimental y Análisis"]
+    HOME --> P4["🌐 4. Actividad 2.3: Conectividad en IoT"]
 
     classDef main fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20;
     classDef sub fill:#E1F5FE,stroke:#0288D1,stroke-width:2px,color:#01579B;
     class HOME main;
-    class P1,P2,P3 sub;
+    class P1,P2,P3,P4 sub;
 ```
 
 * **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1. Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo ($22.70 USD BOM) y premisas de autonomía de borde.
 * **[2. Solución Propuesta](2.-Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), modelado matemático (termo-acústica, caudal Hall, Hargreaves-Samani ETo), diagramas UML esenciales (Clases, Secuencia, FSM), esquemático de interconexión con acondicionamiento pasivo, BOM, estándares aplicados y Business Model Canvas B2G/KISS (con unit economics, TCO a 3 años y alianza metrológica con UniSabana).
 * **[3. Configuración Experimental, Resultados y Análisis](3. Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, protocolo de pruebas en 3 fases, suite de pruebas unitarias C++, análisis de propagación de errores y discusión crítica.
+* **[4. Actividad de Refuerzo #2.3 — Conectividad en IoT](Actividad-2.3-Conectividad-IoT.md)**: Extensión a WSN distribuida en Sabana Centro, diseño de ecosistema IoT en 5 capas, arquitectura MQTT (broker, tópicos agrupados y QoS), validación experimental en Cisco Packet Tracer con archivo oficial `RA2.3.pkt` (topología minimalista de 1 cable), troubleshooting y guion de video de 5 minutos.
 
 ---
 
