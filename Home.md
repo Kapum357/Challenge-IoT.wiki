@@ -7,11 +7,11 @@
 | Parámetro | Detalle |
 | :--- | :--- |
 | **Institución** | Universidad de La Sabana — Facultad de Ingeniería |
-| **Programa / Asignatura** | Internet de las Cosas (IoT) — Challenge 1 |
+| **Programa / Asignatura** | Internet de las Cosas (IoT) |
 | **Autor** | Krish Aaron Purmessur Moros |
 | **Ubicación de Referencia** | Provincia de Sabana Centro, Cundinamarca, Colombia (4.81° N, 74.03° W, 2,600 m.s.n.m.) |
 | **Alineación ODS** | **ODS 9:** Industria, Innovación e Infraestructura (Metas 9.4 y 9.5) & **ODS 6:** Agua Limpia y Saneamiento |
-| **Estándares Aplicados** | ISO/IEC 30141:2018 (IoT Reference Architecture), IEEE Std 1451, IEC 60529 (IP65), RETIE |
+| **Estándares Aplicados** | ISO/IEC 30141:2018 (IoT Reference Architecture), IEEE Std 1451, RFC 6265, IEC 60529 (IP65), RETIE |
 | **Público Objetivo** | Comités Municipales de Gestión del Riesgo (CMGRD), Juntas de Acción Comunal (JAC), Acueductos Veredales |
 
 ---
@@ -30,9 +30,9 @@ flowchart LR
     class P1,P2,P3 sub;
 ```
 
-* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1. Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo ($24.00 USD BOM) y premisas de autonomía de borde.
-* **[2. Solución Propuesta](2.-Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), arquitectura concurrente dual-core FreeRTOS (Core 0 lwIP / Core 1 Tiempo Real), modelado matemático (termo-acústica, caudal Hall, Hargreaves-Samani ETo), diagramas UML esenciales (Clases, Secuencia, FSM), 5 Registros de Decisiones de Arquitectura (ADR), esquemático con sensor BME280, BOM ($24.00 USD) y Business Model Canvas.
-* **[3. Configuración Experimental, Resultados y Análisis](3. Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi (chip BME280 con controles de temperatura, presión y humedad), suite de pruebas unitarias C++, análisis de propagación de errores y discusión crítica.
+* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1. Resumen General, Motivación, Justificación y Estructura de la Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo y premisas de autonomía de borde.
+* **[2. Solución Propuesta](2.-Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), arquitectura concurrente dual-core FreeRTOS, modelado matemático, diagramas UML esenciales, esquemático con sensor BME280, BOM ($24.00 USD), Business Model Canvas y matriz de trazabilidad con el Challenge #2.
+* **[3. Configuración Experimental, Resultados y Análisis](3.-Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, suite de pruebas unitarias C++, auditoría técnica de firmware y hoja de ruta de despliegue.
 
 ---
 
