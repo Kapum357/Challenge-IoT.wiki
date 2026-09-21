@@ -33,143 +33,137 @@ flowchart LR
 * **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1. Resumen General, Motivación, Justificación y Estructura de la Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo y premisas de autonomía de borde.
 * **[2. Solución Propuesta](2.-Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), arquitectura concurrente dual-core FreeRTOS, modelado matemático, diagramas UML esenciales, esquemático con sensor BME280, BOM ($24.00 USD), Business Model Canvas y matriz de trazabilidad con el Challenge #2.
 * **[3. Configuración Experimental, Resultados y Análisis](3.-Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, suite de pruebas unitarias C++, auditoría técnica de firmware y hoja de ruta de despliegue.
-* **[4. Autoevaluación del protocolo de pruebas, con base en el banco de pruebas anterior. ]
-\section{Evapotranspiración potencial: método de Hargreaves-Samani robusto}
+* **[4. Autoevaluación del protocolo de pruebas, con base en el banco de pruebas anterior. ]()**## Evapotranspiración potencial: método de Hargreaves-Samani robusto
 
-En el Challenge \#1 se emple\'o una f\'ormula simplificada de evapotranspiraci\'on
-potencial (ET$_0$) alimentada con entradas sint\'eticas: d\'ia juliano fijo
-($J=180$) y temperaturas m\'aximas/m\'inimas estimadas como
-$T_{\text{inst}} \pm 4\,^{\circ}\mathrm{C}$. Para el Challenge \#2 se emplea la
-ecuaci\'on completa de Hargreaves-Samani \cite{hargreaves1985}, con todas sus
-entradas calculadas a partir de datos reales del sitio y del instante, sin
-sensor de radiaci\'on dedicado.
+En el Challenge #1 se empleó una fórmula simplificada de evapotranspiración
+potencial (ET₀), alimentada con entradas sintéticas: día juliano fijo
+(J = 180) y temperaturas máxima/mínima estimadas como
+$T_{inst} \pm 4\,^{\circ}\mathrm{C}$. Para el Challenge #2 se usa la ecuación
+completa de Hargreaves-Samani, con todas sus entradas calculadas a partir de
+datos reales del sitio y del instante, sin sensor de radiación dedicado.
 
-\subsection{Radiaci\'on extraterrestre real (\texorpdfstring{$R_a$}{Ra})}
+### Radiación extraterrestre real ($R_a$)
 
-La radiaci\'on extraterrestre se calcula mediante la ecuaci\'on astron\'omica
-de la FAO-56 \cite{allen1998}, evaluada con la latitud real del punto cr\'itico
-y el d\'ia juliano real obtenido por RTC sincronizado con NTP:
+La radiación extraterrestre se calcula con la ecuación astronómica de la
+FAO-56, evaluada con la latitud real del punto crítico y el día juliano real
+obtenido por RTC sincronizado con NTP:
 
-\begin{equation}
+$$
 R_a = \frac{24 \cdot 60}{\pi} \, G_{sc} \, d_r \,
 \Big[ \omega_s \sin(\varphi)\sin(\delta) + \cos(\varphi)\cos(\delta)\sin(\omega_s) \Big]
-\label{eq:Ra}
-\end{equation}
+$$
 
-donde cada t\'ermino se define como:
+donde:
 
-\begin{align}
-G_{sc} &= 0.0820~\text{MJ}\,\text{m}^{-2}\,\text{min}^{-1}
-  & &\text{(constante solar)} \\[4pt]
-d_r &= 1 + 0.033 \cos\!\left(\frac{2\pi J}{365}\right)
-  & &\text{(distancia relativa inversa Tierra-Sol)} \\[4pt]
-\delta &= 0.409 \sin\!\left(\frac{2\pi J}{365} - 1.39\right)
-  & &\text{(declinaci\'on solar)} \\[4pt]
-\omega_s &= \arccos\!\big(-\tan(\varphi)\tan(\delta)\big)
-  & &\text{(\'angulo horario de salida del sol)}
-\end{align}
+$$
+G_{sc} = 0.0820~\text{MJ}\,\text{m}^{-2}\,\text{min}^{-1} \quad \text{(constante solar)}
+$$
 
-con $\varphi$ la latitud del punto cr\'itico en radianes (par\'ametro de
-configuraci\'on por nodo) y $J \in [1,366]$ el d\'ia juliano real, le\'ido del
-RTC —reemplazo directo del valor fijo $J=180$ usado en el Ch1.
+$$
+d_r = 1 + 0.033 \cos\!\left(\frac{2\pi J}{365}\right) \quad \text{(distancia relativa inversa Tierra-Sol)}
+$$
 
-\subsection{Radiaci\'on solar estimada (\texorpdfstring{$R_s$}{Rs})}
+$$
+\delta = 0.409 \sin\!\left(\frac{2\pi J}{365} - 1.39\right) \quad \text{(declinación solar)}
+$$
 
-Sin sensor dedicado, $R_s$ se deriva de $R_a$ mediante la f\'ormula de
-radiaci\'on de Hargreaves:
+$$
+\omega_s = \arccos\!\big(-\tan(\varphi)\tan(\delta)\big) \quad \text{(ángulo horario de salida del sol)}
+$$
 
-\begin{equation}
-R_s = k_{Rs} \, R_a \, \sqrt{T_{\max} - T_{\min}}
-\label{eq:Rs}
-\end{equation}
+con $\varphi$ la latitud del punto crítico en radianes (parámetro de
+configuración por nodo) y $J \in [1, 366]$ el día juliano real leído del RTC
+— reemplazo directo del valor fijo $J = 180$ usado en el Ch1.
 
-donde el coeficiente emp\'irico $k_{Rs}$ toma el valor
+### Radiación solar estimada ($R_s$)
 
-\begin{equation}
-k_{Rs} =
-\begin{cases}
-0.16 & \text{sitios de interior (caso de Sabana Centro)} \\
-0.19 & \text{sitios costeros}
-\end{cases}
-\end{equation}
+Sin sensor dedicado, $R_s$ se deriva de $R_a$ mediante la fórmula de radiación
+de Hargreaves:
 
-Este coeficiente es el \'unico valor no derivado directamente del sitio y se
-documenta expl\'icitamente en la wiki con su referencia bibliogr\'afica.
+$$
+R_s = k_{Rs} \, R_a \, \sqrt{T_{max} - T_{min}}
+$$
 
-\subsection{Ecuaci\'on completa de Hargreaves-Samani}
+donde el coeficiente empírico $k_{Rs}$ toma el valor:
 
-\begin{equation}
-ET_0 = 0.0023 \, (T_{\text{mean}} + 17.8) \, \sqrt{T_{\max} - T_{\min}} \; R_a
-\label{eq:ETo}
-\end{equation}
+| Tipo de sitio | $k_{Rs}$ |
+|---|---|
+| Interior (caso de Sabana Centro) | 0.16 |
+| Costero | 0.19 |
 
-con $R_a$ expresado en \textbf{mm/d\'ia equivalente}, convertido desde
+Este coeficiente es el único valor no derivado directamente del sitio y se
+documenta explícitamente aquí, con su referencia bibliográfica (ver abajo).
+
+### Ecuación completa de Hargreaves-Samani
+
+$$
+ET_0 = 0.0023 \, (T_{mean} + 17.8) \, \sqrt{T_{max} - T_{min}} \; R_a
+$$
+
+con $R_a$ expresado en **mm/día equivalente**, convertido desde
 $\text{MJ}\,\text{m}^{-2}\,\text{d}^{-1}$ mediante:
 
-\begin{equation}
-R_a\,[\text{mm/d\'ia}] = 0.408 \; R_a\,[\text{MJ}\,\text{m}^{-2}\,\text{d}^{-1}]
-\label{eq:Ra_conv}
-\end{equation}
+$$
+R_a\,[\text{mm/día}] = 0.408 \; R_a\,[\text{MJ}\,\text{m}^{-2}\,\text{d}^{-1}]
+$$
 
 y
 
-\begin{equation}
-T_{\text{mean}} = \frac{T_{\max} + T_{\min}}{2}
-\end{equation}
+$$
+T_{mean} = \frac{T_{max} + T_{min}}{2}
+$$
 
-El coeficiente $0.0023$, el t\'ermino de desplazamiento $+17.8$ y el factor de
-conversi\'on $0.408$ son parte de la ecuaci\'on original \cite{hargreaves1985,
-allen1998} y no deben sustituirse por una proporci\'on ad-hoc, ya que eso
-degradar\'ia el m\'etodo de nuevo a una f\'ormula simplificada.
+El coeficiente 0.0023, el término de desplazamiento +17.8 y el factor de
+conversión 0.408 son parte de la ecuación original y no deben sustituirse por
+una proporción ad-hoc, ya que eso degradaría el método de nuevo a una fórmula
+simplificada.
 
-\subsection{Entradas obtenidas en firmware}
+### Entradas obtenidas en firmware
 
-\begin{itemize}
-  \item \textbf{$T_{\max}$, $T_{\min}$ reales}: calculadas sobre una ventana
-    m\'ovil de 24 horas de lecturas del BME280 (muestreo cada 60~s), reiniciada
-    a medianoche real (RTC). Reemplaza el valor sint\'etico
-    $T_{\text{inst}} \pm 4\,^{\circ}\mathrm{C}$ del Ch1.
-  \item \textbf{$J$ (d\'ia juliano)}: obtenido del RTC, sincronizado por NTP al
-    conectarse a la WLAN.
-  \item \textbf{$\varphi$ (latitud)}: constante de configuraci\'on por nodo,
-    calculada una \'unica vez a partir de las coordenadas GPS del punto
-    cr\'itico.
-\end{itemize}
+- **$T_{max}$, $T_{min}$ reales**: calculadas sobre una ventana móvil de 24
+  horas de lecturas del BME280 (muestreo cada 60 s), reiniciada a medianoche
+  real (RTC). Reemplaza el valor sintético $T_{inst} \pm 4\,^{\circ}\mathrm{C}$
+  del Ch1.
+- **$J$ (día juliano)**: obtenido del RTC, sincronizado por NTP al conectarse
+  a la WLAN.
+- **$\varphi$ (latitud)**: constante de configuración por nodo, calculada una
+  única vez a partir de las coordenadas GPS del punto crítico.
 
-\subsection{Ejemplo num\'erico (Sabana Centro, \texorpdfstring{$\varphi \approx 4.86^{\circ}$}{phi = 4.86 grados} N, 21 sept.)}
+### Ejemplo numérico (Sabana Centro, $\varphi \approx 4.86^{\circ}$ N, 21 sept.)
 
-\begin{align*}
-J &= 265, \quad \varphi = 0.0848~\text{rad} \\
-d_r &\approx 0.995, \quad \delta \approx -0.0121~\text{rad}, \quad
-  \omega_s \approx 1.5698~\text{rad} \\
-R_a &\approx 37.2~\text{MJ}\,\text{m}^{-2}\,\text{d}^{-1}
-  \;\longrightarrow\; 15.17~\text{mm/d\'ia (Ec.~\ref{eq:Ra_conv})}
-\end{align*}
+$$
+J = 265, \quad \varphi = 0.0848~\text{rad}
+$$
 
-Con $T_{\max} = 24\,^{\circ}\mathrm{C}$, $T_{\min} = 10\,^{\circ}\mathrm{C}$,
-$T_{\text{mean}} = 17\,^{\circ}\mathrm{C}$:
+$$
+d_r \approx 0.995, \quad \delta \approx -0.0121~\text{rad}, \quad \omega_s \approx 1.5698~\text{rad}
+$$
 
-\begin{align}
-ET_0 &= 0.0023 \, (17 + 17.8) \, \sqrt{24 - 10} \; (15.17) \notag \\
-     &= 0.0023 \times 34.8 \times 3.742 \times 15.17 \notag \\
-     &\approx 4.54~\text{mm/d\'ia}
-\end{align}
+$$
+R_a \approx 37.2~\text{MJ}\,\text{m}^{-2}\,\text{d}^{-1} \;\longrightarrow\; 15.17~\text{mm/día}
+$$
 
-Valor coherente con la evapotranspiraci\'on de referencia esperada para un
+Con $T_{max} = 24\,^{\circ}\mathrm{C}$, $T_{min} = 10\,^{\circ}\mathrm{C}$,
+$T_{mean} = 17\,^{\circ}\mathrm{C}$:
+
+$$
+ET_0 = 0.0023 \times (17 + 17.8) \times \sqrt{24 - 10} \times 15.17 \approx 4.54~\text{mm/día}
+$$
+
+Valor coherente con la evapotranspiración de referencia esperada para un
 altiplano tropical como Sabana Centro.
 
-\subsection{Limitaciones declaradas}
+### Limitaciones declaradas
 
-\begin{itemize}
-  \item $k_{Rs}=0.16$ es un valor de literatura, no calibrado con datos
-    propios del sitio.
-  \item No se dispone de sensor de viento; ante una eventual migraci\'on a
-    Penman-Monteith FAO-56, se asumir\'ia $u_2 = 2~\text{m/s}$ seg\'un la
-    recomendaci\'on est\'andar de la FAO-56 para datos faltantes.
-  \item La validaci\'on de $ET_0$ en el banco de pruebas se realiza contra un
-    dato p\'ublico de referencia (estaci\'on IDEAM cercana), reportando la
-    desviaci\'on como tal, no como error de un sensor propio.
-\end{itemize}
+- $k_{Rs} = 0.16$ es un valor de literatura, no calibrado con datos propios
+  del sitio.
+- No se dispone de sensor de viento; ante una eventual migración a
+  Penman-Monteith FAO-56, se asumiría $u_2 = 2~\text{m/s}$ según la
+  recomendación estándar de la FAO-56 para datos faltantes.
+- La validación de $ET_0$ en el banco de pruebas se realiza contra un dato
+  público de referencia (estación IDEAM cercana), reportando la desviación
+  como tal, no como error de un sensor propio.
+
 * **[5.  Conclusiones, retos presentados durante el desarrollo del proyecto y trabajo futuro.](5.  Conclusiones, retos presentados durante el desarrollo del proyecto y trabajo futuro.)**: En conclusión, nuestra solución resulta siendo la más efectiva para sabana centro y los 20 municipios involucrados, no solo por sus bajos costos de implementación y mantenimiento, sino también por su facilidad de interpretación y rápida acción. Un punto que consideramos fundamental para evitar pérdidas por falsos positivos en el estado de alarma fue analizar varias variables en los distintos reservorios, tanques, etc. Que permiten determinar con mayor facilidad el estado de riesgo de cada nodo y actuar acordemente.
 * **[6.  Mejoras respecto al Challenge #1](6. Mejoras respecto al Challenge #1: )** Para captar mejor los datos y evitar problemas con una sensibilidad muy alta se decidió cambiar el sensor BMP280 por un BME280 que resulta mucho más robusto y completo. 
 Uno de los hallazgos más señalados en el Challenge #1 fue un caso concreto que el propio código clasificaba mal: un tanque al 80% descendiendo a 7 cm/h se reportaba como "normal" porque el estado de reposo nunca evaluaba la tasa de descenso. El banco de pruebas del Challenge #2 inyecta deliberadamente ese mismo caso —junto con las otras combinaciones límite de nivel, tasa de descenso, evapotranspiración estimada y caudal anómalo— para comprobar de forma explícita que ya clasifica correctamente. El criterio de aceptación es estricto: cero falsos negativos en los casos que deben generar alerta y cero falsos positivos en los casos normales.
