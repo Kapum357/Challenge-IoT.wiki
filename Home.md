@@ -33,7 +33,122 @@ flowchart LR
 * **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1. Resumen General, Motivación, Justificación y Estructura de la Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo y premisas de autonomía de borde.
 * **[2. Solución Propuesta](2.-Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), arquitectura concurrente dual-core FreeRTOS, modelado matemático, diagramas UML esenciales, esquemático con sensor BME280, BOM ($24.00 USD), Business Model Canvas y matriz de trazabilidad con el Challenge #2.
 * **[3. Configuración Experimental, Resultados y Análisis](3.-Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, suite de pruebas unitarias C++, auditoría técnica de firmware y hoja de ruta de despliegue.
-* **[4. Autoevaluación del protocolo de pruebas, con base en el banco de pruebas anterior. ]()**## Evapotranspiración potencial: método de Hargreaves-Samani robusto
+* **[4. Autoevaluación del protocolo de pruebas. ]()** Evapotranspiración potencial: método de Hargreaves-Samani robusto
+## Cómo se ejecuta exactamente el banco de pruebas: protocolo paso a paso
+
+Este protocolo cubre la pista de **emulación acelerada y repetible** del banco
+de pruebas. Se distingue de las otras dos pistas de evidencia (captura real de
+72+ horas sin intervención, y réplica de datos IDEAM en Wokwi), que se
+documentan como secciones aparte y no se reemplazan entre sí.
+
+Se distinguen dos conceptos:
+
+- **Un "día sintético"**: un ciclo de ~30 minutos que comprime las fases de un
+  día real (amanecer, mediodía, atardecer, noche).
+- **Simular varios días**: encadenar varios ciclos seguidos, sin apagar el
+  nodo entre uno y otro, para que el histórico se acumule como una sola
+  corrida continua de "días" comprimidos.
+
+### Materiales usados
+
+| Material | Rol en la prueba |
+|---|---|
+| Termo | Mantiene agua caliente a temperatura estable durante todo el ciclo |
+| Ollas | Calientan el agua a una temperatura conocida antes de guardarla en el termo |
+| Termómetro | Referencia independiente para validar la lectura del BME280 |
+| Secador (frío/calor) | Eleva la temperatura del aire alrededor del sensor en la fase de calor |
+| Hielo | Baja la temperatura del aire en la fase nocturna |
+| Mini ventilador | Dispersa el aire de forma pareja, evita puntos calientes artificiales |
+| Envase (garrafón/balde + llave de paso) | Contenedor del nivel y caudal simulados |
+
+### Paso 0 — Preparación antes de encender el nodo
+
+1. Llenar el envase a un nivel de referencia conocido (por ejemplo 30 cm,
+   marcado con cinta métrica por fuera).
+2. Calentar agua en la olla a una temperatura conocida y guardarla en el
+   termo — es la "batería de calor" reutilizable en cada ciclo.
+3. Colocar el termómetro de referencia junto al BME280 (misma bolsa de aire,
+   separados 2-3 cm), nunca dentro del agua.
+4. Encender el nodo y abrir el tablero web o el monitor serial cerca, para
+   leer valores en tiempo real con las manos libres.
+5. Reducir temporalmente el intervalo de persistencia del histórico
+   (15 min en producción) a ~1 minuto, solo para esta prueba — de lo
+   contrario un ciclo de 30 minutos generaría 1-2 puntos en el buffer.
+   **Recordar revertir este valor antes de la entrega.**
+
+### Paso 1 — Un "día sintético" (protocolo de ~30 minutos)
+
+| Fase | Duración | Acción física | Qué se verifica y cómo |
+|---|---|---|---|
+| **Amanecer** (línea base) | 5 min | Solo el mini ventilador encendido, sin secador ni agua caliente | Cada minuto: leer termómetro de referencia y temperatura del BME280 en el tablero/TFT. Anotar ambos valores — debe dar un error pequeño y estable ("cero" de la prueba). |
+| **Mediodía / calor extremo** | 10 min | Verter agua caliente del termo al envase; apuntar el secador en caliente hacia la zona del sensor; ventilador sigue encendido | Cada 2 min: par de lecturas (referencia vs. BME280). En el minuto 5 y 10: leer el nivel reportado por el HC-SR04 y compararlo con la marca física del envase — valida que la compensación termoacústica v(T) no se desvía con aire caliente. |
+| **Atardecer** | 5 min | Apagar el secador, dejar el ventilador a baja velocidad | Par de lecturas al inicio y al final de la fase — importa la *tendencia* de bajada, no un valor puntual. |
+| **Noche** | 5-10 min | Hielo en un recipiente cerrado cerca del sensor (nunca en el agua), ventilador apagado | Par de lecturas al inicio y al final. Verificar que el sistema regresa a estado "normal" en el tablero. |
+
+Al final de cada ciclo hay entre 8 y 10 pares de lecturas
+(referencia vs. BME280), suficientes para calcular el **error medio de
+temperatura** de esa corrida.
+
+### Paso 2 — Encadenar ciclos para "simular varios días"
+
+No apagar el nodo entre ciclos: el siguiente ciclo de amanecer empieza
+inmediatamente después de que termina la fase de noche del anterior. Cada
+ciclo completo = "un día". Para que cuente como *varios* días y no como la
+misma prueba repetida, cambiar un parámetro entre ciclos:
+
+- **Día 1 — "despejado / calor extremo"**: secador al máximo, agua del termo
+  lo más caliente posible.
+- **Día 2 — "nublado"**: secador en tibio, menos agua caliente, más tiempo de
+  ventilador solo.
+- **Día 3 — "normal"**: sin secador, solo el agua tibia del termo.
+
+Con tres ciclos seguidos (~1.5 horas de corrida continua) se obtienen
+"3 días sintéticos" en el histórico, cada uno con su propio perfil térmico,
+permitiendo comparar cómo varía la ETo estimada entre perfiles.
+
+### Paso 3 — Verificación de temperatura
+
+La verificación no es una lectura aislada: es comparar, en el mismo instante
+y punto del aire, el termómetro físico contra el BME280, repetido varias
+veces por fase, calculando el error:
+
+$$
+\text{error} = |T_{ref} - T_{BME280}|
+$$
+
+Registrar en una tabla con las columnas: **Día # / Fase / minuto /
+$T_{ref}$ (°C) / $T_{BME280}$ (°C) / error (°C)**. Promediar el error de la
+fase "amanecer" (la más estable) para reportar el error de calibración base
+del sensor, y comentar aparte el comportamiento en "mediodía", donde el
+secador puede introducir un gradiente si el termómetro no queda exactamente
+junto al BME280.
+
+### Plantilla de registro sugerida
+
+```text
+| Día | Fase       | Min | T_ref (°C) | T_BME280 (°C) | Error (°C) | Nivel real (cm) | Nivel HC-SR04 (cm) | Alerta disparada | Latencia (s) |
+|-----|------------|-----|------------|---------------|------------|-----------------|---------------------|------------------|--------------|
+| 1   | Amanecer   | 0   |            |               |            |                 |                     |                  |              |
+| 1   | Amanecer   | 1   |            |               |            |                 |                     |                  |              |
+| ... |            |     |            |               |            |                 |                     |                  |              |
+```
+
+### Cómo se combina con las otras dos pistas de evidencia
+
+Este protocolo manual encadenado es la pista de **emulación acelerada y
+repetible**. Las otras dos pistas siguen aparte:
+
+- **Corrida real de 72+ horas**, a la intemperie, sin tocar el nodo — prueba
+  que funciona con clima real, sin depender de intervención humana.
+- **Réplica en Wokwi con datos reales del IDEAM**, reproducidos a velocidad
+  acelerada — permite decir "probamos contra varios días de datos reales de
+  estación meteorológica" sin depender de qué tan bien el secador y el termo
+  repliquen un día real.
+
+Las tres corridas deben aparecer como **secciones separadas en la wiki**,
+cada una con su propia tabla de resultados — esa separación es la evidencia
+de que la validación fue real y no solo matemática, a diferencia del
+Challenge #1.
 * **[5.  Conclusiones, retos presentados durante el desarrollo del proyecto y trabajo futuro.](5.  Conclusiones, retos presentados durante el desarrollo del proyecto y trabajo futuro.)**: En conclusión, nuestra solución resulta siendo la más efectiva para sabana centro y los 20 municipios involucrados, no solo por sus bajos costos de implementación y mantenimiento, sino también por su facilidad de interpretación y rápida acción. Un punto que consideramos fundamental para evitar pérdidas por falsos positivos en el estado de alarma fue analizar varias variables en los distintos reservorios, tanques, etc. Que permiten determinar con mayor facilidad el estado de riesgo de cada nodo y actuar acordemente.
 * **[6.  Mejoras respecto al Challenge #1](6. Mejoras respecto al Challenge #1: )** Para captar mejor los datos y evitar problemas con una sensibilidad muy alta se decidió cambiar el sensor BMP280 por un BME280 que resulta mucho más robusto y completo. 
 Uno de los hallazgos más señalados en el Challenge #1 fue un caso concreto que el propio código clasificaba mal: un tanque al 80% descendiendo a 7 cm/h se reportaba como "normal" porque el estado de reposo nunca evaluaba la tasa de descenso. El banco de pruebas del Challenge #2 inyecta deliberadamente ese mismo caso —junto con las otras combinaciones límite de nivel, tasa de descenso, evapotranspiración estimada y caudal anómalo— para comprobar de forma explícita que ya clasifica correctamente. El criterio de aceptación es estricto: cero falsos negativos en los casos que deben generar alerta y cero falsos positivos en los casos normales.
