@@ -200,7 +200,7 @@ sabanacentro/
 6. **Laptop del Observador (`Laptop_Observador`, Laptop-PT)**:
    - Puesto de monitoreo de los comités comunitarios con navegador web y cliente MQTT suscriptor.
 
-<img width="1919" height="1051" alt="image" src="https://github.com/user-attachments/assets/76cd1781-144e-41bd-8bc3-7dfaf339f6ba" />
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/76cd1781-144e-41bd-8bc3-7dfaf339f6ba" />
 
 ### 4.2 Matriz Integral de Direccionamiento IP y Asignación de Interfaces
 
@@ -241,7 +241,7 @@ sabanacentro/
 ```
 
 ### 5.2 Validación de Publicación y Suscripción MQTT
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/7ba44ab1-293a-473c-988b-c3c60f2bd4ca" />
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/7ba44ab1-293a-473c-988b-c3c60f2bd4ca" />
 
 1. **Arranque del Broker**: En `Broker_MQTT`, se inició la aplicación *MQTT Broker* verificando la escucha activa sobre el puerto 1883.
 2. **Suscripción de Observación**: En `Laptop_Observador`, se configuró la aplicación *MQTT Client* apuntando al broker `203.0.113.10`, suscribiéndose al comodín `sabanacentro/#`.
@@ -249,7 +249,7 @@ sabanacentro/
 4. **Verificación de Recepción**: Los paquetes fueron entregados instantáneamente en la interfaz de la laptop observadora con los valores de telemetría de cada subestación, validando el modelo Pub/Sub desacoplado.
 
 ### 5.3 Validación del Dashboard Web HTTP
-<img width="1919" height="1048" alt="image" src="https://github.com/user-attachments/assets/a770ac8a-df56-490e-a9c5-fb545fc49a5b" />
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/a770ac8a-df56-490e-a9c5-fb545fc49a5b" />
 
 En la `Laptop_Observador`, se abrió el navegador web y se consultó la dirección `http://203.0.113.20`:
 - El servidor web despachó exitosamente el archivo [`dashboard_index.html`].
