@@ -97,9 +97,7 @@ flowchart LR
      OBS
 ```
 
-### 2.2 Registro de Decisión Arquitectónica (ADR-001)
-
-El diseño arquitectónico de esta sección está formalmente respaldado y gobernado por el **Registro de Decisión Arquitectónica [ADR-001](../../docs/decisions/ADR-001-arquitectura-ecosistema-iot-iso-iec-30141.md)**, el cual sintetiza la justificación técnica, las restricciones presupuestales y las alternativas descartadas:
+### 2.2 Registro de Decisión Arquitectónica
 
 | Dimensión de Decisión | Decisión Adoptada | Alternativas Descartadas | Justificación Técnica de Rechazo |
 | :--- | :--- | :--- | :--- |
@@ -108,8 +106,6 @@ El diseño arquitectónico de esta sección está formalmente respaldado y gober
 | **Protocolo de Aplicación**| **OASIS MQTT v3.1.1 (TCP 1883)** | HTTP Polling Periódico (REST) | HTTP genera cabeceras de texto redundantes (>500 B), desperdicia >92% de ancho de banda y no soporta entrega asíncrona multi-suscriptor. |
 | **Infraestructura Cloud** | **Modular Desacoplada (Broker .10 / Web .20)** | Servidor Monolítico Todo-en-Uno | El monolito genera un punto único de falla e incompatibilidad operativa en Packet Tracer para correr simultáneamente broker interactivo y servidor HTTP. |
 | **Asignación IP en Campo** | **Estática Determinística (192.168.25.101-103)** | Concesión dinámica por DHCP | El gateway DLC-100 carece de daemon DHCP configurable en Packet Tracer, provocando caída en APIPA (169.254.x.x) si se deja en DHCP. |
-
-*Para la memoria técnica completa, matriz de riesgos y consecuencias operativas, consúltese el documento oficial en [`docs/decisions/ADR-001-arquitectura-ecosistema-iot-iso-iec-30141.md`](../../docs/decisions/ADR-001-arquitectura-ecosistema-iot-iso-iec-30141.md).*
 
 ---
 
@@ -204,6 +200,8 @@ sabanacentro/
 6. **Laptop del Observador (`Laptop_Observador`, Laptop-PT)**:
    - Puesto de monitoreo de los comités comunitarios con navegador web y cliente MQTT suscriptor.
 
+<img width="1919" height="1051" alt="image" src="https://github.com/user-attachments/assets/76cd1781-144e-41bd-8bc3-7dfaf339f6ba" />
+
 ### 4.2 Matriz Integral de Direccionamiento IP y Asignación de Interfaces
 
 | Dispositivo | Interfaz Física / Lógica | Tipo Asignación | Dirección IPv4 | Máscara de Red | Puerta de Enlace | Servicios y Funciones |
@@ -243,12 +241,16 @@ sabanacentro/
 ```
 
 ### 5.2 Validación de Publicación y Suscripción MQTT
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/7ba44ab1-293a-473c-988b-c3c60f2bd4ca" />
+
 1. **Arranque del Broker**: En `Broker_MQTT`, se inició la aplicación *MQTT Broker* verificando la escucha activa sobre el puerto 1883.
 2. **Suscripción de Observación**: En `Laptop_Observador`, se configuró la aplicación *MQTT Client* apuntando al broker `203.0.113.10`, suscribiéndose al comodín `sabanacentro/#`.
 3. **Publicación desde Nodos**: Desde `Nodo_Chia`, `Nodo_Cajica` y `Nodo_Zipaquira`, se ejecutaron publicaciones periódicas en formato JSON sobre sus tópicos correspondientes.
 4. **Verificación de Recepción**: Los paquetes fueron entregados instantáneamente en la interfaz de la laptop observadora con los valores de telemetría de cada subestación, validando el modelo Pub/Sub desacoplado.
 
 ### 5.3 Validación del Dashboard Web HTTP
+<img width="1919" height="1048" alt="image" src="https://github.com/user-attachments/assets/a770ac8a-df56-490e-a9c5-fb545fc49a5b" />
+
 En la `Laptop_Observador`, se abrió el navegador web y se consultó la dirección `http://203.0.113.20`:
 - El servidor web despachó exitosamente el archivo [`dashboard_index.html`].
 - La interfaz renderizó las tres tarjetas con código cromático de estado:
