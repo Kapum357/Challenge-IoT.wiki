@@ -18,18 +18,6 @@
 
 ## Estructura de Navegación de la Wiki
 
-```mermaid
-flowchart LR
-    HOME(["Home"]) --> P1[" 1. Resumen, Motivación y Justificación"]
-    HOME --> P2["2. Solución Propuesta y Desarrollo Modular"]
-    HOME --> P3["3. Configuración Experimental y Análisis"]
-
-    classDef main fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20;
-    classDef sub fill:#E1F5FE,stroke:#0288D1,stroke-width:2px,color:#01579B;
-    class HOME main;
-    class P1,P2,P3 sub;
-```
-
 * **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1. Resumen General, Motivación, Justificación y Estructura de la Documentación.md)**: Crisis hídrica en Sabana Centro, fenómeno de El Niño 2026, justificación de ultra bajo costo y premisas de autonomía de borde.
 * **[2. Solución Propuesta](2.-Solución-Propuesta.md)**: Arquitectura en 4 capas (ISO/IEC 30141), arquitectura concurrente dual-core FreeRTOS, modelado matemático, diagramas UML esenciales, esquemático con sensor BME280, BOM ($24.00 USD), Business Model Canvas y matriz de trazabilidad con el Challenge #2.
 * **[3. Configuración Experimental, Resultados y Análisis](3.-Configuración-Experimental,-Resultados-y-Análisis.md)**: Simulación interactiva en Wokwi, suite de pruebas unitarias C++, auditoría técnica de firmware y hoja de ruta de despliegue.
