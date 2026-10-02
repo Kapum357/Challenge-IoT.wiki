@@ -8,7 +8,7 @@
 | :--- | :--- |
 | **Institución** | Universidad de La Sabana — Facultad de Ingeniería |
 | **Programa / Asignatura** | Internet de las Cosas (IoT) |
-| **Autor** | Krish Aaron Purmessur Moros |
+| **Autor** | Krish Aaron Purmessur, Miguel Angel Coronado, Sofia Guevara Rodriguez |
 | **Ubicación de Referencia** | Provincia de Sabana Centro, Cundinamarca, Colombia (4.81° N, 74.03° W, 2,600 m.s.n.m.) |
 | **Alineación ODS** | **ODS 9:** Industria, Innovación e Infraestructura (Metas 9.4 y 9.5) & **ODS 6:** Agua Limpia y Saneamiento |
 | **Estándares Aplicados** | ISO/IEC 30141:2018 (IoT Reference Architecture), IEEE Std 1451, RFC 6265, IEC 60529 (IP65), RETIE |
