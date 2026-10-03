@@ -11,7 +11,7 @@
 | **Autor** | Krish Aaron Purmessur, Miguel Angel Coronado, Sofia Guevara Rodriguez |
 | **Ubicación de Referencia** | Provincia de Sabana Centro, Cundinamarca, Colombia (4.81° N, 74.03° W, 2,600 m.s.n.m.) |
 | **Alineación ODS** | **ODS 9:** Industria, Innovación e Infraestructura (Metas 9.4 y 9.5) & **ODS 6:** Agua Limpia y Saneamiento |
-| **Estándares Aplicados** | ISO/IEC 30141:2018 (IoT Reference Architecture), IEEE Std 1451, RFC 6265, IEC 60529 (IP65), RETIE |
+| **Simulación** | https://wokwi.com/projects/472473020276293633 |
 | **Público Objetivo** | Comités Municipales de Gestión del Riesgo (CMGRD), Juntas de Acción Comunal (JAC), Acueductos Veredales |
 
 ---
@@ -271,7 +271,7 @@ altiplano tropical como Sabana Centro.
   como tal, no como error de un sensor propio.
 ---
 
-## Referencias Bibliográficas (Normas IEEE)
+## Referencias Bibliográficas
 
 [1] Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), *Informe Técnico sobre la Evolución del Fenómeno de El Niño y su Impacto en el Balance Hídrico de la Región Andina*, Bogotá, Colombia, 2026. [En línea]. Disponible: https://www.ideam.gov.co/
 [2] Corporación Autónoma Regional de Cundinamarca (CAR), *Resolución y Plan de Contingencia para el Abastecimiento de Agua en la Cuenca Alta del Río Bogotá ante Escenarios de Sequía Severa*, Bogotá, Colombia, 2026. [En línea]. Disponible: https://www.car.gov.co/
