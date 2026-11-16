@@ -18,9 +18,9 @@
 
 ## Estructura de la Documentación
 
-* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1.-Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación)**: contexto de El Niño 2026 en Sabana Centro, resumen del nodo y mapa de la wiki.
-* **[2. Solución Propuesta](2.-Solución-Propuesta)**: restricciones de diseño, diagramas de bloques de hardware y software, desarrollo teórico modular, UML, esquemático y tabla de pines, ADR, estándares, modelo de negocio, gateway con IA y mejoras respecto al Challenge #2.
-* **[3. Configuración Experimental, Resultados y Análisis](3.-Configuración-Experimental,-Resultados-y-Análisis)**: banco Wokwi, protocolo de emulación acelerada, 99/99 y 105/105 aserciones, casos TC-01 a TC-05 y auditoría de consistencia.
+* **[1. Resumen General, Motivación, Justificación y Estructura de la Documentación](1.-Resumen-General,-Motivación,-Justificación-y-Estructura-de-la-Documentación)**: contexto de El Niño 2026 en Sabana Centro, resumen del nodo, mapa de la wiki y línea de tiempo de evolución **Challenge 1 → Challenge 2 → Challenge 3**.
+* **[2. Solución Propuesta](2.-Solución-Propuesta)**: restricciones de diseño, diagramas de bloques de hardware y software, desarrollo teórico modular, UML, esquemático y tabla de pines, ADR, estándares, modelo de negocio, gateway con IA y matriz comparativa **Challenge #1 → Challenge #2 → Challenge #3**.
+* **[3. Configuración Experimental, Resultados y Análisis](3.-Configuración-Experimental,-Resultados-y-Análisis)**: banco Wokwi, protocolo de emulación acelerada, 99/99 aserciones, casos TC-01 a TC-05 y auditoría de consistencia.
 * **[4. Autoevaluación del Protocolo de Pruebas](4.-Autoevaluacion-del-Protocolo-de-Pruebas)**: qué cubre y qué no cubre la suite, requisitos no funcionales con su estado real y rúbrica.
 * **[5. Conclusiones, Retos, Trabajo Futuro y Referencias](5.-Conclusiones-Retos-Trabajo-Futuro-y-Referencias)**: conclusiones, retos, hoja de ruta, diferencias con el informe de diseño y bibliografía.
 * **[6. Anexos](6.-Anexos)**: código documentado, derivación de $ET_0$, esquemáticos y simulación, SQL y broker, declaración de uso de IA y roles, guion del pitch.
