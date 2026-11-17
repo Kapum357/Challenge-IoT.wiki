@@ -102,7 +102,7 @@ flowchart LR
 | Dimensión de Decisión | Decisión Adoptada | Alternativas Descartadas | Justificación Técnica de Rechazo |
 | :--- | :--- | :--- | :--- |
 | **Topología y Estándar** | **ISO/IEC 30141:2018 (5 capas funcionales)** | Arquitectura cliente-servidor mononodal | Una estación aislada no permite correlacionar cuenca alta, almacenamiento y clima; carece de redundancia espacial. |
-| **Tecnología de Campo** | **WLAN Wi-Fi 802.11 b/g/n a 2.4 GHz** | Celular 4G/LTE-M o Zigbee / 802.15.4 | El módem celular o transceptor Zigbee añade entre +$12 y +$25 USD por nodo (violando el techo del BOM de $24 USD). Wi-Fi aprovecha el radio integrado del ESP32 a costo marginal $0. |
+| **Tecnología de Campo** | **WLAN Wi-Fi 802.11 b/g/n a 2.4 GHz** | Celular 4G/LTE-M o Zigbee / 802.15.4 | El módem celular o transceptor Zigbee añade entre +$12 y +$25 USD por nodo (violando el techo del BOM de $22 USD). Wi-Fi aprovecha el radio integrado del ESP32 a costo marginal $0. |
 | **Protocolo de Aplicación**| **OASIS MQTT v3.1.1 (TCP 1883)** | HTTP Polling Periódico (REST) | HTTP genera cabeceras de texto redundantes (>500 B), desperdicia >92% de ancho de banda y no soporta entrega asíncrona multi-suscriptor. |
 | **Infraestructura Cloud** | **Modular Desacoplada (Broker .10 / Web .20)** | Servidor Monolítico Todo-en-Uno | El monolito genera un punto único de falla e incompatibilidad operativa en Packet Tracer para correr simultáneamente broker interactivo y servidor HTTP. |
 | **Asignación IP en Campo** | **Estática Determinística (192.168.25.101-103)** | Concesión dinámica por DHCP | El gateway DLC-100 carece de daemon DHCP configurable en Packet Tracer, provocando caída en APIPA (169.254.x.x) si se deja en DHCP. |
@@ -124,7 +124,7 @@ flowchart LR
 
 **Decisión de Ingeniería**:
 Para el despliegue en casetas de bombeo, reservorios veredales y bocatomas donde las distancias al concentrador local no superan los 100 metros, la tecnología **Wi-Fi 802.11 b/g/n en banda ISM de 2.4 GHz** maximiza la relación costo-beneficio:
-- No añade ningún costo al BOM establecido ($24.00 USD).
+- No añade ningún costo al BOM establecido ($22.00 USD).
 - Permite transferir ráfagas de telemetría procesada y registros históricos sin cuellos de botella de tasa de bits.
 - Es completamente interoperable con el modelo de Gateway de borde simulado en Cisco Packet Tracer.
 
@@ -300,7 +300,7 @@ Mediante el modo de simulación paso a paso (*Capture/Forward*) con filtros para
 1. **Cumplimiento Integral de Estándares**: La solución valida experimentalmente un ecosistema IoT completo alineado con el estándar **ISO/IEC 30141:2018**, demostrando la viabilidad de enlazar sensores físicos de campo con plataformas de visualización y control mediante capas de conectividad bien definidas.
 2. **Eficiencia Espectral y Energética**: La adopción de **MQTT v3.1.1** demostró una reducción drástica de sobrecarga frente a HTTP, permitiendo que los nodos basados en ESP32 minimicen el tiempo de transmisión activa y operen eficientemente mediante esquemas de bajo consumo.
 3. **Seguridad y Aislamiento Perimetral**: La incorporación del Home Gateway con **NAT/PAT dinámico** demostró en pruebas experimentales el aislamiento efectivo de la red de campo frente a accesos directos no solicitados desde la red WAN pública.
-4. **Preservación del Modelo Económico**: Al emplear la conectividad Wi-Fi nativa del microcontrolador ESP32 y gateways comerciales estándar, se preserva el límite presupuestal del BOM de **$24.00 USD**, haciendo viable el despliegue del sistema en acueductos veredales comunitarios con recursos limitados.
+4. **Preservación del Modelo Económico**: Al emplear la conectividad Wi-Fi nativa del microcontrolador ESP32 y gateways comerciales estándar, se preserva el límite presupuestal del BOM de **$22.00 USD**, haciendo viable el despliegue del sistema en acueductos veredales comunitarios con recursos limitados.
 
 ---
 
